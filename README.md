@@ -8,7 +8,7 @@ Aplikasi desktop untuk manajemen data mahasiswa dengan fitur CRUD lengkap, searc
 
 ## 👨‍💻 Developer Info
 
-**Nama:** Fakhri Akmal Purnama  
+**Nama:** Fakhri Akmal Purnama 2511510303 
 **Mata Kuliah:** Implementasi Pemrograman Berorientasi Obyek  
 **Tanggal:** 20 Oktober 2025
 
@@ -372,7 +372,7 @@ MIT License - Free to use for educational purposes.
 ## 📞 Contact
 
 **GitHub:** [@FakhriMalpu](https://github.com/FakhriMalpu)  
-**Repository:** [StudentManagementSystem](https://github.com/FakhriMalpu/StudentManagementSystem)
+**Repository:** [StudentManagementSystem-UAS](https://github.com/FakhriMalpu/StudentManagementSystem-UAS)
 
 ---
 
