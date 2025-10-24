@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Student Report Template
+    @author Fakhri Akmal Purnama
+    @date 2025-10-20
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="student_report"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="535"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="4eedbb89-b4f6-4469-9ab6-f4f7e3b654f7">
+
+    <!-- ===== PARAMETER DECLARATIONS ===== -->
+    <parameter name="fromStudentId" class="java.lang.String"/>
+    <parameter name="toStudentId" class="java.lang.String"/>
+
+    <!-- ===== SQL QUERY ===== -->
+    <queryString>
+        <![CDATA[
+            SELECT * FROM students
+            WHERE student_id BETWEEN $P{fromStudentId} AND $P{toStudentId}
+            ORDER BY student_id
+        ]]>
+    </queryString>
+
+    <!-- ===== FIELD DECLARATIONS ===== -->
+    <field name="student_id" class="java.lang.String"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="email" class="java.lang.String"/>
+    <field name="phone" class="java.lang.String"/>
+    <field name="address" class="java.lang.String"/>
+    <field name="major" class="java.lang.String"/>
+    <field name="enrollment_year" class="java.lang.Integer"/>
+
+    <!-- ===== VARIABLE DECLARATIONS ===== -->
+    <variable name="totalStudents" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{student_id}]]></variableExpression>
+    </variable>
+
+    <!-- ===== TITLE BAND ===== -->
+    <title>
+        <band height="100" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="100" backcolor="#0099CC" uuid="a1e3b4c5-d6e7-f8a9-b0c1-d2e3f4a5b6c7"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="100" y="20" width="400" height="30" forecolor="#FFFFFF" uuid="b2f4c5d6-e7f8-a9b0-c1d2-e3f4a5b6c7d8"/>
+                <textElement textAlignment="Center">
+                    <font size="22" isBold="true"/>
+                </textElement>
+                <text><![CDATA[STUDENT MANAGEMENT SYSTEM]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="100" y="50" width="400" height="20" forecolor="#FFFFFF" uuid="c3f5d6e7-f8a9-b0c1-d2e3-f4a5b6c7d8e9"/>
+                <textElement textAlignment="Center">
+                    <font size="14"/>
+                </textElement>
+                <text><![CDATA[Student Data Report]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="400" y="75" width="150" height="20" forecolor="#FFFFFF" uuid="d4f6e7f8-a9b0-c1d2-e3f4-a5b6c7d8e9f0"/>
+                <textElement textAlignment="Right">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Generated: " + java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(java.time.LocalDateTime.now())]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <pageHeader>
+        <band height="50" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="10" width="555" height="20" uuid="e5f7f8a9-b0c1-d2e3-f4a5-b6c7d8e9f0a1"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Student ID Range: " + $P{fromStudentId} + " - " + $P{toStudentId}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="45" width="555" height="1" uuid="f6f8a9b0-c1d2-e3f4-a5b6-c7d8e9f0a1b2"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <!-- ===== COLUMN HEADER ===== -->
+    <columnHeader>
+        <band height="30" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="30" backcolor="#66CCFF" uuid="a7f9b0c1-d2e3-f4a5-b6c7-d8e9f0a1b2c3"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="5" y="5" width="70" height="20" uuid="b8f0c1d2-e3f4-a5b6-c7d8-e9f0a1b2c3d4"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Student ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="80" y="5" width="100" height="20" uuid="c9f1d2e3-f4a5-b6c7-d8e9-f0a1b2c3d4e5"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Name]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="185" y="5" width="100" height="20" uuid="d0f2e3f4-a5b6-c7d8-e9f0-a1b2c3d4e5f6"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Email]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="290" y="5" width="80" height="20" uuid="e1f3f4a5-b6c7-d8e9-f0a1-b2c3d4e5f6a7"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Phone]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="375" y="5" width="100" height="20" uuid="f2f4a5b6-c7d8-e9f0-a1b2-c3d4e5f6a7b8"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Major]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="480" y="5" width="70" height="20" uuid="a3f5b6c7-d8e9-f0a1-b2c3-d4e5f6a7b8c9"/>
+                <textElement textAlignment="Center">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Year]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== DETAIL BAND ===== -->
+    <detail>
+        <band height="25" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="25" backcolor="#E6F7FF" uuid="b4f6c7d8-e9f0-a1b2-c3d4-e5f6a7b8c9d0">
+                                        <printWhenExpression><![CDATA[$V{REPORT_COUNT}.intValue() % 2 == 0]]></printWhenExpression>
+                </reportElement>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="5" y="5" width="70" height="15" uuid="c5f7d8e9-f0a1-b2c3-d4e5-f6a7b8c9d0e1"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{student_id}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="80" y="5" width="100" height="15" uuid="d6f8e9f0-a1b2-c3d4-e5f6-a7b8c9d0e1f2"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="185" y="5" width="100" height="15" uuid="e7f9f0a1-b2c3-d4e5-f6a7-b8c9d0e1f2a3"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="290" y="5" width="80" height="15" uuid="f8f0a1b2-c3d4-e5f6-a7b8-c9d0e1f2a3b4"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="375" y="5" width="100" height="15" uuid="a9f1b2c3-d4e5-f6a7-b8c9-d0e1f2a3b4c5"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{major}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="480" y="5" width="70" height="15" uuid="b0f2c3d4-e5f6-a7b8-c9d0-e1f2a3b4c5d6"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{enrollment_year}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="24" width="555" height="1" forecolor="#CCCCCC" uuid="c1f3d4e5-f6a7-b8c9-d0e1-f2a3b4c5d6e7"/>
+            </line>
+        </band>
+    </detail>
+
+    <!-- ===== PAGE FOOTER ===== -->
+    <pageFooter>
+        <band height="30">
+            <textField>
+                <reportElement x="200" y="10" width="80" height="15" uuid="44c9d0e1-f2a3-4b4c-5d6e-7f8a9b0c1d2e"/>
+                <textElement textAlignment="Right">
+                    <font size="10" fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="280" y="10" width="80" height="15" uuid="33d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f"/>
+                <textElement textAlignment="Left">
+                    <font size="10" fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="5" y="10" width="150" height="15" uuid="22e1f2a3-b4c5-4d6e-7f8a-9b0c1d2e3f4a"/>
+                <textElement>
+                    <font size="9" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[© 2025 Fakhri Akmal Purnama]]></text>
+            </staticText>
+        </band>
+    </pageFooter>
+
+    <!-- ===== SUMMARY BAND ===== -->
+    <summary>
+        <band height="40" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="10" width="555" height="25" backcolor="#0099CC" uuid="d2f4e5f6-a7b8-c9d0-e1f2-a3b4c5d6e7f8"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="5" y="15" width="545" height="15" forecolor="#FFFFFF" uuid="e3f5f6a7-b8c9-d0e1-f2a3-b4c5d6e7f8a9"/>
+                <textElement textAlignment="Right">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Students: " + $V{totalStudents}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <!-- ===== NO DATA BAND ===== -->
+    <!-- PENTING: Band ini HARUS ada sebelum pageFooter untuk menghindari error -->
+    <noData>
+        <band height="150">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="150" backcolor="#F5F5F5" uuid="88e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a"/>
+                <graphicElement>
+                    <pen lineWidth="1.0" lineColor="#CCCCCC"/>
+                </graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="50" y="40" width="455" height="30" uuid="77f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[No Data Found]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="50" y="75" width="455" height="20" uuid="66a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c"/>
+                <textElement textAlignment="Center">
+                    <font size="12" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[No students found for the selected Student ID range.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="50" y="100" width="455" height="20" forecolor="#666666" uuid="55b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d"/>
+                <textElement textAlignment="Center">
+                    <font size="10" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Please check your Student ID range and try again.]]></text>
+            </staticText>
+        </band>
+    </noData>
+
+</jasperReport>
